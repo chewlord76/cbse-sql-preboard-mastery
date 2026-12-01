@@ -1,5 +1,8 @@
 # CBSE Class 12 Computer Science (083) — SQL Pre-Board Mastery Lab
 
+**Live Interactive Website:** https://chewlord76.github.io/cbse-sql-preboard-mastery/  
+**5-Step Pipeline Mini Visualizer:** https://chewlord76.github.io/cbse-sql-preboard-mastery/pipeline-mini.html
+
 An interactive visual study lab, cheat sheet, and hard-problem solver for **Unit 3: Database Management (20 Marks)** based on **Sumita Arora Class 12 Computer Science (Chapters 11–15, pages 501–638)** and **CBSE 083 Previous Year Questions (PYQs)**.
 
 Built to make the hardest SQL concepts—especially `GROUP BY`, `HAVING`, `JOIN`s, `NULL` edge cases, `ALTER TABLE`, and Python–MySQL connectivity—crystal clear before exams.

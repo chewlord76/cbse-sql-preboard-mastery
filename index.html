@@ -423,7 +423,7 @@
         const pairs = [];
         for (const w of WORKER_TBL) for (const d of DEPT_TBL) pairs.push({ w, d, match: w.DCODE === d.DCODE });
         degreeTxt = '6 + 3 = 9 columns';
-        cardTxt = '7 Ã— 5 = 35 rows';
+        cardTxt = '7 × 5 = 35 rows';
         explanation = `No <span class="mono">WHERE</span> join condition! SQL glues <b>EVERY</b> row of WORKER (7) with <b>EVERY</b> row of DEPT (5). Bold rows are the 7 pairs where <span class="mono">W.DCODE = D.DCODE</span> happens to match.`;
         tableHtml = `<div class="max-h-80 overflow-y-auto">${htmlTable(
           ['W.WNO', 'W.NAME', 'W.GENDER', 'W.DCODE', 'D.DCODE', 'D.DEPARTMENT', 'D.CITY', 'Match?'],
@@ -596,7 +596,7 @@
     const SCENARIOS = [
       {
         id: 's1',
-        title: 'Scenario 1: Employees & EmpSalary (Book p. 618 Q15 â€” CBSE Classic)',
+        title: 'Scenario 1: Employees & EmpSalary (Book p. 618 Q15 — CBSE Classic)',
         subtitle: 'Learn how to pull columns from TWO tables and filter groups with HAVING COUNT(*) > 2.',
         tablesHtml: () => `
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
@@ -614,7 +614,7 @@
           {
             id: 'q1_1', topic: 'join', type: 'Write SQL Query',
             prompt: 'Display the <b>Firstname</b>, <b>Lastname</b>, and <b>Total Salary</b> (Salary + Benefits) of all <b>Managers</b>.',
-            hint: 'Firstname & Lastname live in Employees, while Salary, Benefits & Designation live in EmpSalary â€” so you MUST join them on Empid!',
+            hint: 'Firstname & Lastname live in Employees, while Salary, Benefits & Designation live in EmpSalary — so you MUST join them on Empid!',
             decoder: [
               ['"Firstname, Lastname"', 'From Employees -> needs JOIN'],
               ['"Total Salary (Salary + Benefits)"', 'SELECT E.Firstname, E.Lastname, S.Salary + S.Benefits AS "Total Salary"'],
@@ -639,10 +639,10 @@
               ['SELECT Designation, SUM(Salary)', 'Add up Salary inside each surviving bucket']
             ],
             steps: [
-              '<b>Bucket 1 â€” Manager:</b> 010 (75000), 105 (65000), 215 (75000) &rarr; Count = <b>3</b> (&gt; 2 <span class="text-[var(--success)] font-bold">KEEP</span>) &rarr; Sum = <b>215000</b>',
-              '<b>Bucket 2 â€” Clerk:</b> 244 (50000), 300 (45000), 335 (40000) &rarr; Count = <b>3</b> (&gt; 2 <span class="text-[var(--success)] font-bold">KEEP</span>) &rarr; Sum = <b>135000</b>',
-              '<b>Bucket 3 â€” Salesman:</b> 400 (32000), 441 (28000) &rarr; Count = <b>2</b> (NOT &gt; 2 <span class="text-[var(--error)] font-bold">DROPPED</span>)',
-              '<b>Bucket 4 â€” Director:</b> 152 (80000) &rarr; Count = <b>1</b> (<span class="text-[var(--error)] font-bold">DROPPED</span>)'
+              '<b>Bucket 1 — Manager:</b> 010 (75000), 105 (65000), 215 (75000) &rarr; Count = <b>3</b> (&gt; 2 <span class="text-[var(--success)] font-bold">KEEP</span>) &rarr; Sum = <b>215000</b>',
+              '<b>Bucket 2 — Clerk:</b> 244 (50000), 300 (45000), 335 (40000) &rarr; Count = <b>3</b> (&gt; 2 <span class="text-[var(--success)] font-bold">KEEP</span>) &rarr; Sum = <b>135000</b>',
+              '<b>Bucket 3 — Salesman:</b> 400 (32000), 441 (28000) &rarr; Count = <b>2</b> (NOT &gt; 2 <span class="text-[var(--error)] font-bold">DROPPED</span>)',
+              '<b>Bucket 4 — Director:</b> 152 (80000) &rarr; Count = <b>1</b> (<span class="text-[var(--error)] font-bold">DROPPED</span>)'
             ],
             outputTable: htmlTable(['Designation', 'SUM(Salary)'], [['Manager', 215000], ['Clerk', 135000]])
           },
@@ -666,16 +666,16 @@
       },
       {
         id: 's2',
-        title: 'Scenario 2: EMPL & DEPT (Book p. 619 Q25 + p. 606 Q9 â€” JOIN + GROUP BY)',
+        title: 'Scenario 2: EMPL & DEPT (Book p. 619 Q25 + p. 606 Q9 — JOIN + GROUP BY)',
         subtitle: 'The #1 "hard" board pattern: you want a group count, but the group name sits in ANOTHER table.',
         tablesHtml: () => `
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
             <div class="space-y-1">
-              <div class="font-bold text-xs">Table: EMPL (14 rows â€” summary by deptno)</div>
+              <div class="font-bold text-xs">Table: EMPL (14 rows — summary by deptno)</div>
               ${htmlTable(['deptno', 'Employees inside EMPL'], [
-                [10, 'AMIR (5000), SHIAVNSH (2450), MITA (1300) â€” 3 rows'],
-                [20, 'SMITH (800), MAHADEVAN (2985), ANOOP (1100), SCOTT (3000), FAKIR (3000) â€” 5 rows'],
-                [30, 'ANYA (1600), SETH (1250), MOMIN (1250), BINA (2850), KULDEEP (1500), JATIN (950) â€” 6 rows']
+                [10, 'AMIR (5000), SHIAVNSH (2450), MITA (1300) — 3 rows'],
+                [20, 'SMITH (800), MAHADEVAN (2985), ANOOP (1100), SCOTT (3000), FAKIR (3000) — 5 rows'],
+                [30, 'ANYA (1600), SETH (1250), MOMIN (1250), BINA (2850), KULDEEP (1500), JATIN (950) — 6 rows']
               ], { badgeCols: { 0: 'FK' }, highlightCol: 0 })}
             </div>
             <div class="space-y-1">
@@ -722,7 +722,7 @@
       },
       {
         id: 's3',
-        title: 'Scenario 3: Personal & Job (Book p. 616-617 Q14 â€” Date, LIKE & Unmatched Row Traps)',
+        title: 'Scenario 3: Personal & Job (Book p. 616-617 Q14 — Date, LIKE & Unmatched Row Traps)',
         subtitle: 'Spot how Ramesh (129) has NO row in Job, how MIN(date) finds the ELDEST, and how Abhai vs Abhay works.',
         tablesHtml: () => `
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
@@ -731,7 +731,7 @@
               ${htmlTable(['Empno', 'Name', 'Dobirth', 'Native-place', 'Hobby'], PERSONAL_TBL, { badgeCols: { 0: 'PK' }, highlightCol: 0 })}
             </div>
             <div class="space-y-1">
-              <div class="font-bold text-xs">Table: Job (5 rows â€” notice 129 Ramesh is missing!)</div>
+              <div class="font-bold text-xs">Table: Job (5 rows — notice 129 Ramesh is missing!)</div>
               ${htmlTable(['Sno', 'Area', 'App_date', 'Salary', 'Retd_date', 'Dept'], JOB_TBL, { badgeCols: { 0: 'FK' }, highlightCol: 0 })}
             </div>
           </div>
@@ -799,11 +799,11 @@
       },
       {
         id: 's4',
-        title: 'Scenario 4: EXAM_RESULTS & STUDENT (Book p. 612-614 & p. 608 â€” COUNT(DISTINCT) & WHERE vs HAVING Trap)',
+        title: 'Scenario 4: EXAM_RESULTS & STUDENT (Book p. 612-614 & p. 608 — COUNT(DISTINCT) & WHERE vs HAVING Trap)',
         subtitle: 'Catch duplicate students across exams and see the exact mistake students make with WHERE vs HAVING.',
         tablesHtml: () => `
           <div class="space-y-1">
-            <div class="font-bold text-xs">Table: EXAM_RESULTS (9 rows â€” notice STU_ID repeats across Exam 1 &amp; Exam 2!)</div>
+            <div class="font-bold text-xs">Table: EXAM_RESULTS (9 rows — notice STU_ID repeats across Exam 1 &amp; Exam 2!)</div>
             ${htmlTable(['STU_ID', 'FNAME', 'LNAME', 'EXAM_ID', 'EXAM_SCORE'], EXAM_TBL, { highlightCol: 3 })}
           </div>
         `,
@@ -848,7 +848,7 @@
         tablesHtml: () => '',
         questions: [
           {
-            id: 'q5_1', topic: 'traps', type: 'Ch 12 â€” String & Math Functions',
+            id: 'q5_1', topic: 'traps', type: 'Ch 12 — String & Math Functions',
             prompt: 'Predict the exact output of:<br>(a) <span class="mono">SELECT SUBSTR(\'ABCDEFG\', -5, 4);</span><br>(b) <span class="mono">SELECT ROUND(15.79, 1), TRUNCATE(15.79, 1);</span><br>(c) <span class="mono">SELECT NOW(), SLEEP(2), NOW();</span> vs <span class="mono">SYSDATE()</span>',
             hint: 'Negative index in SUBSTR counts backwards from the right (-1 = last char)! TRUNCATE chops without rounding!',
             decoder: [
@@ -863,7 +863,7 @@
             ]
           },
           {
-            id: 'q5_2', topic: 'ddl', type: 'Ch 13 â€” ALTER TABLE & DROP Trap',
+            id: 'q5_2', topic: 'ddl', type: 'Ch 13 — ALTER TABLE & DROP Trap',
             prompt: '(a) Rename column <span class="mono">First_Name</span> to <span class="mono">FirstName</span> (<span class="mono">VARCHAR(20)</span>) in table <span class="mono">Customers</span>.<br>(b) Change size of <span class="mono">Job</span> to <span class="mono">CHAR(30)</span> in <span class="mono">Empl</span>.<br>(c) Why does running <span class="mono">DROP DATABASE mydb; DROP TABLE class;</span> throw an error? (Book p. 590 Q20)',
             hint: 'MODIFY changes size/type; CHANGE renames + redefines. Dropping a database deletes all its tables immediately!',
             decoder: [
@@ -871,10 +871,15 @@
               ['Rename a column', 'ALTER TABLE tbl CHANGE old_name new_name new_type'],
               ['DROP DATABASE mydb;', 'Immediately destroys mydb AND every table inside it']
             ],
-            sql: `(a) ALTER TABLE Customers CHANGE First_Name FirstName VARCHAR(20);\n(b) ALTER TABLE Empl MODIFY Job CHAR(30);\n(c) Error because DROP DATABASE mydb; already deleted table "class"!\n    (Use DELETE FROM class; if you only want to empty rows and keep the table.)`
+            sql: `(a) ALTER TABLE Customers CHANGE First_Name FirstName VARCHAR(20);\n(b) ALTER TABLE Empl MODIFY Job CHAR(30);\n(c) Error because DROP DATABASE mydb; already deleted table "class"!\n    (Use DELETE FROM class; if you only want to empty rows and keep the table.)`,
+            steps: [
+              '(a) Use <span class="mono">CHANGE old_name new_name full_type</span> whenever you rename a column.',
+              '(b) Use <span class="mono">MODIFY col new_type</span> when keeping the same name and changing size/type/default.',
+              '(c) <span class="mono">DROP DATABASE mydb;</span> destroys the entire database and all tables inside it immediately.'
+            ]
           },
           {
-            id: 'q5_3', topic: 'python', type: 'Ch 15 â€” Python-MySQL rowcount & commit() Trap',
+            id: 'q5_3', topic: 'python', type: 'Ch 15 — Python-MySQL rowcount & commit() Trap',
             prompt: 'Table <span class="mono">student</span> has <b>7 rows</b>. Predict output of (a), and find the <b>2 bugs</b> in (b):',
             hint: 'rowcount after SELECT counts rows FETCHED SO FAR! And check quotes + commit() in UPDATE!',
             decoder: [
@@ -882,7 +887,11 @@
               ['%s string formatting bug', "Without quotes, % ('CS', 2) creates invalid SQL: name = CS"],
               ['Missing commit()', 'INSERT / UPDATE / DELETE changes vanish unless con.commit() is called!']
             ],
-            sql: `# (a) What does this print? (Book p. 627)\ncur.execute("SELECT * FROM student")\ncur.fetchone();    print(cur.rowcount)  # -> 1 (1 row fetched so far)\ncur.fetchone();    print(cur.rowcount)  # -> 2 (2 rows fetched so far)\ncur.fetchmany(3);  print(cur.rowcount)  # -> 5 (2 + 3 = 5 rows fetched so far!)\n\n# (b) BROKEN code (Book p. 633 & 638):\nq = "UPDATE category SET name = %s WHERE ID = %s" % ('CS', 2)\ncur.execute(q); db.close()\n\n# FIXED code:\ncur.execute("UPDATE category SET name = %s WHERE ID = %s", ('CS', 2))\ndb.commit()   # <-- MUST call commit() on connection BEFORE close()!\ndb.close()`
+            sql: `# (a) What does this print? (Book p. 627)\ncur.execute("SELECT * FROM student")\ncur.fetchone();    print(cur.rowcount)  # -> 1 (1 row fetched so far)\ncur.fetchone();    print(cur.rowcount)  # -> 2 (2 rows fetched so far)\ncur.fetchmany(3);  print(cur.rowcount)  # -> 5 (2 + 3 = 5 rows fetched so far!)\n\n# (b) BROKEN code (Book p. 633 & 638):\nq = "UPDATE category SET name = %s WHERE ID = %s" % ('CS', 2)\ncur.execute(q); db.close()\n\n# FIXED code:\ncur.execute("UPDATE category SET name = %s WHERE ID = %s", ('CS', 2))\ndb.commit()   # <-- MUST call commit() on connection BEFORE close()!\ndb.close()`,
+            steps: [
+              '(a) First <span class="mono">fetchone()</span> moves pointer to row 1 &rarr; <span class="mono">rowcount = 1</span>. Second <span class="mono">fetchone()</span> &rarr; <span class="mono">2</span>. Then <span class="mono">fetchmany(3)</span> &rarr; <span class="mono">2 + 3 = 5</span>.',
+              '(b) Passing <span class="mono">(\'CS\', 2)</span> as the 2nd argument to <span class="mono">cur.execute()</span> adds quotes safely, and <span class="mono">db.commit()</span> saves the <span class="mono">UPDATE</span> to MySQL.'
+            ]
           }
         ]
       }
@@ -910,8 +919,6 @@
         ['"distinct items per group"', 'COUNT(DISTINCT col)']
       ];
 
-      const allQIds = SCENARIOS.flatMap(s => s.questions.map(q => q.id));
-
       return `
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 print-card">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -920,7 +927,7 @@
               <p class="text-xs text-[var(--muted-foreground)]">When you read an English exam question tomorrow, translate these exact trigger phrases first:</p>
             </div>
             <div class="flex flex-wrap gap-1.5 no-print">
-              <button onclick="${JSON.stringify(allQIds).replace(/"/g,"'")}.forEach(id=>hardState.revealed[id]=true); render();" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">Reveal All Solutions</button>
+              <button onclick="revealAllHard()" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">Reveal All Solutions</button>
               <button onclick="hardState.revealed={}; hardState.hints={}; render();" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-xs cursor-pointer">Hide All</button>
             </div>
           </div>
@@ -987,12 +994,14 @@
                           </div>
                         ` : ''}
 
-                        <div>
-                          <div class="font-bold mb-1">${q.sql ? '3.' : '2.'} Step-by-Step Trace:</div>
-                          <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
-                            ${q.steps.map(s => `<li>${s}</li>`).join('')}
-                          </ul>
-                        </div>
+                        ${q.steps && q.steps.length ? `
+                          <div>
+                            <div class="font-bold mb-1">${q.sql ? '3.' : '2.'} Step-by-Step Trace:</div>
+                            <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+                              ${q.steps.map(s => `<li>${s}</li>`).join('')}
+                            </ul>
+                          </div>
+                        ` : ''}
 
                         ${q.outputTable ? `
                           <div>
@@ -1074,7 +1083,7 @@
       return `
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 print-card">
           <h2 class="text-base font-bold">Extracted PDF Page Map (<span class="mono">SUMITA ARORA_removed_removed.pdf</span>)</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">PDF pages 64â€“138 are scanned rotated 90&deg; in the original book scan; all key material is extracted here and in Tab 3.</p>
+          <p class="text-xs text-[var(--muted-foreground)]">PDF pages 64–138 are scanned rotated 90&deg; in the original book scan; all key material is extracted here and in Tab 3.</p>
           ${htmlTable(
             ['Chapter', 'Title', 'PDF Pages', 'Book Pages', 'Exam Weight'],
             chapters.map(c => [c.num, c.title, c.pdfPages, c.bookPages, c.priority])
@@ -1104,7 +1113,7 @@
       { q: 'Table T has 5 rows with Salary values: 100, 200, NULL, 300, NULL. What does this return?', code: 'SELECT COUNT(*), COUNT(Salary), AVG(Salary) FROM T;', opts: ['5, 5, 120', '5, 3, 200', '3, 3, 200', '5, 3, 120'], ans: 1, exp: 'COUNT(*) = 5 (includes NULLs). COUNT(Salary) = 3 (ignores NULLs). AVG = (100+200+300)/3 = 200!' },
       { q: 'Which clause filters GROUPS created by GROUP BY?', code: null, opts: ['WHERE', 'HAVING', 'ORDER BY', 'DISTINCT'], ans: 1, exp: 'WHERE filters individual rows before grouping; HAVING filters buckets after grouping.' },
       { q: 'Can you put SUM(sal) > 5000 inside a WHERE clause?', code: null, opts: ['Yes, always', 'Only with ORDER BY', 'No, never', 'Only with DISTINCT'], ans: 2, exp: 'WHERE executes BEFORE GROUP BY, so group sums do not exist yet. Put aggregates in HAVING!' },
-      { q: 'Table A has 4 cols & 6 rows. Table B has 3 cols & 5 rows (1 common col). Degree & Cardinality of Cartesian Product?', code: 'SELECT * FROM A, B;', opts: ['Degree 7, Cardinality 30', 'Degree 6, Cardinality 30', 'Degree 7, Cardinality 11', 'Degree 6, Cardinality 11'], ans: 0, exp: 'Cartesian Product: Degree = 4 + 3 = 7, Cardinality = 6 Ã— 5 = 30!' },
+      { q: 'Table A has 4 cols & 6 rows. Table B has 3 cols & 5 rows (1 common col). Degree & Cardinality of Cartesian Product?', code: 'SELECT * FROM A, B;', opts: ['Degree 7, Cardinality 30', 'Degree 6, Cardinality 30', 'Degree 7, Cardinality 11', 'Degree 6, Cardinality 11'], ans: 0, exp: 'Cartesian Product: Degree = 4 + 3 = 7, Cardinality = 6 × 5 = 30!' },
       { q: 'Using the same Table A (4 cols) & Table B (3 cols, 1 common col), what is the Degree of Natural Join?', code: 'SELECT * FROM A NATURAL JOIN B;', opts: ['7', '6', '5', '12'], ans: 1, exp: 'Natural Join merges the duplicate common column into one: Degree = 4 + 3 - 1 = 6!' },
       { q: 'Which query finds the ELDEST student using Date of Birth (DOB)?', code: null, opts: ['SELECT MAX(DOB) FROM Student', 'SELECT MIN(DOB) FROM Student', 'SELECT COUNT(DOB) FROM Student', 'SELECT AVG(DOB) FROM Student'], ans: 1, exp: 'Earlier birth year = smaller date = OLDEST! MAX(DOB) gives the YOUNGEST student.' },
       { q: 'If Name1 is CHAR(20) and Name2 is VARCHAR(20) and both store "Ana", how much space do they use?', code: null, opts: ['3 and 3', '20 and 20', '20 and 3', '3 and 20'], ans: 2, exp: 'CHAR(20) pads spaces up to 20 bytes; VARCHAR(20) stores exact length 3!' },
@@ -1171,6 +1180,11 @@
     // =========================================================================
     // MASTER RENDERER
     // =========================================================================
+    function revealAllHard() {
+      SCENARIOS.flatMap(s => s.questions).forEach(q => { hardState.revealed[q.id] = true; });
+      render();
+    }
+
     function render() {
       const nav = document.getElementById('navTabs');
       nav.innerHTML = TABS.map(t => `
@@ -1193,11 +1207,14 @@
         pkt.dataset.ready = '1';
         const savedTopic = hardState.topic;
         const savedRev = { ...hardState.revealed };
-        hardState.topic = 'all';
-        SCENARIOS.flatMap(s => s.questions).forEach(q => { hardState.revealed[q.id] = true; });
-        pkt.innerHTML = renderCheatsTab() + '<h2 class="text-base font-bold mt-4">Hard Questions &amp; Step-by-Step Solutions</h2>' + renderHardTab();
-        hardState.topic = savedTopic;
-        hardState.revealed = savedRev;
+        try {
+          hardState.topic = 'all';
+          SCENARIOS.flatMap(s => s.questions).forEach(q => { hardState.revealed[q.id] = true; });
+          pkt.innerHTML = renderCheatsTab() + '<h2 class="text-base font-bold mt-4">Hard Questions &amp; Step-by-Step Solutions</h2>' + renderHardTab();
+        } finally {
+          hardState.topic = savedTopic;
+          hardState.revealed = savedRev;
+        }
       }
     }
 

@@ -83,7 +83,7 @@
       {
         tag: '2. WHERE',
         title: 'Filter Individual Rows BEFORE Grouping',
-        desc: '<span class="mono font-semibold">WHERE sal &gt;= 1000</span> checks EVERY row one by one. SMITH (800) and JATIN (950) fail and are thrown out NOW. That is why <span class="mono">WHERE</span> cannot use <span class="mono">SUM/COUNT</span> â€” groups do not exist yet!',
+        desc: '<span class="mono font-semibold">WHERE sal &gt;= 1000</span> checks EVERY row one by one. SMITH (800) and JATIN (950) fail and are thrown out NOW. That is why <span class="mono">WHERE</span> cannot use <span class="mono">SUM/COUNT</span> — groups do not exist yet!',
         render: () => renderTable(ROWS, r => r.sal >= 1000 ? 'keep' : 'drop')
       },
       {
